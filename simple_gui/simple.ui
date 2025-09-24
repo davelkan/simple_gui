@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>856</width>
-    <height>343</height>
+    <width>1140</width>
+    <height>781</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -15,15 +15,8 @@
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout">
-    <item row="0" column="5" rowspan="2">
-     <widget class="Line" name="line_2">
-      <property name="orientation">
-       <enum>Qt::Vertical</enum>
-      </property>
-     </widget>
-    </item>
-    <item row="0" column="0" colspan="2">
-     <widget class="QGroupBox" name="grpBoxPubSub">
+    <item row="1" column="0">
+     <widget class="QGroupBox" name="grpBoxPub">
       <property name="sizePolicy">
        <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
         <horstretch>0</horstretch>
@@ -37,195 +30,131 @@
        </size>
       </property>
       <property name="title">
-       <string>Publisher and Subscriber:</string>
-      </property>
-      <layout class="QGridLayout" name="gridLayout_2">
-       <item row="0" column="3">
-        <widget class="QPushButton" name="btn_publisher">
-         <property name="text">
-          <string>Publish</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="0">
-        <widget class="QLabel" name="label">
-         <property name="text">
-          <string>I heard: </string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="2">
-        <spacer name="horizontalSpacer_2">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item row="0" column="1">
-        <widget class="QLabel" name="label_subscriber">
-         <property name="text">
-          <string>TextLabel</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item row="1" column="0" colspan="2">
-     <widget class="QGroupBox" name="grpBoxSrvCall">
-      <property name="sizePolicy">
-       <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
-        <horstretch>0</horstretch>
-        <verstretch>0</verstretch>
-       </sizepolicy>
-      </property>
-      <property name="minimumSize">
-       <size>
-        <width>150</width>
-        <height>150</height>
-       </size>
-      </property>
-      <property name="title">
-       <string>Service Request and Response:</string>
+       <string>Publish Tools</string>
       </property>
       <layout class="QGridLayout" name="gridLayout_3">
-       <item row="0" column="5">
-        <widget class="QSpinBox" name="spinBox_num_b"/>
-       </item>
-       <item row="0" column="3">
-        <spacer name="horizontalSpacer_5">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>102</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
        <item row="0" column="0">
-        <widget class="QLabel" name="label_num_a">
+        <widget class="QPushButton" name="btn_publisher_publish_rangefinder">
          <property name="text">
-          <string>TextLabel</string>
+          <string>Publish Rangefinder Distance</string>
          </property>
         </widget>
        </item>
        <item row="0" column="1">
-        <widget class="QSpinBox" name="spinBox_num_a"/>
-       </item>
-       <item row="0" column="4">
-        <widget class="QLabel" name="label_num_b">
-         <property name="text">
-          <string>TextLabel</string>
+        <widget class="QSpinBox" name="spinBox_rangefinder_distance">
+         <property name="maximum">
+          <number>10000000</number>
+         </property>
+         <property name="displayIntegerBase">
+          <number>10</number>
          </property>
         </widget>
        </item>
-       <item row="1" column="5">
-        <widget class="QPushButton" name="btn_call_add_two_ints_srv">
+       <item row="3" column="1">
+        <widget class="QPushButton" name="btn_publisher_deactivate_estop">
          <property name="text">
-          <string>Add Two Ints</string>
+          <string>Deactivate Estop</string>
          </property>
         </widget>
        </item>
-       <item row="1" column="0">
-        <widget class="QLabel" name="label_result_srv_call">
+       <item row="3" column="0">
+        <widget class="QPushButton" name="btn_publisher_activate_estop">
          <property name="text">
-          <string>Result:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="1" colspan="2">
-        <widget class="QLabel" name="label_result_add_two_ints">
-         <property name="text">
-          <string/>
+          <string>Activate Estop</string>
          </property>
         </widget>
        </item>
       </layout>
      </widget>
     </item>
-    <item row="0" column="2" rowspan="2">
-     <widget class="Line" name="line">
-      <property name="orientation">
-       <enum>Qt::Vertical</enum>
+    <item row="0" column="0">
+     <widget class="QGroupBox" name="grpBoxSub">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
       </property>
-     </widget>
-    </item>
-    <item row="0" column="3" rowspan="2">
-     <widget class="QGroupBox" name="grpBoxRobot">
       <property name="minimumSize">
        <size>
-        <width>320</width>
-        <height>240</height>
+        <width>150</width>
+        <height>150</height>
        </size>
       </property>
       <property name="title">
-       <string>Robot</string>
+       <string>Telemetry</string>
       </property>
-      <layout class="QGridLayout" name="gridLayout_5">
-       <item row="0" column="0">
-        <widget class="WorldCanvas" name="robot_map" native="true"/>
-       </item>
+      <layout class="QGridLayout" name="gridLayout_2">
        <item row="1" column="0">
-        <widget class="QGroupBox" name="grbBoxTimerUpdateValues">
-         <property name="title">
-          <string>Timer Update Values:</string>
+        <widget class="QLabel" name="label_velocity">
+         <property name="text">
+          <string>Velocity</string>
          </property>
-         <layout class="QGridLayout" name="gridLayout_4">
-          <item row="2" column="2">
-           <widget class="QLabel" name="robot_state_theta">
-            <property name="text">
-             <string/>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="1">
-           <widget class="QLabel" name="label_state_theta">
-            <property name="text">
-             <string>theta</string>
-            </property>
-            <property name="textFormat">
-             <enum>Qt::MarkdownText</enum>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="1">
-           <widget class="QLabel" name="label_state_x">
-            <property name="text">
-             <string>X: </string>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="2">
-           <widget class="QLabel" name="robot_state_y">
-            <property name="text">
-             <string/>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="2">
-           <widget class="QLabel" name="robot_state_x">
-            <property name="text">
-             <string/>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="1">
-           <widget class="QLabel" name="label_state_y">
-            <property name="text">
-             <string>Y: </string>
-            </property>
-           </widget>
-          </item>
-         </layout>
+        </widget>
+       </item>
+       <item row="0" column="0">
+        <widget class="QRadioButton" name="radioButton_heartbeat">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="mouseTracking">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>Heartbeat</string>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>100</width>
+           <height>100</height>
+          </size>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="checked">
+          <bool>false</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_3">
+         <property name="text">
+          <string>Rangefinder Distance</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="3">
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>TextLabel</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLCDNumber" name="lcdNumber_velocity"/>
+       </item>
+       <item row="3" column="3">
+        <widget class="QLabel" name="label_2">
+         <property name="text">
+          <string>State</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="3">
+        <widget class="QLCDNumber" name="lcdNumber_vel_setpoint"/>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLCDNumber" name="lcdNumber_rangefinder_distance"/>
+       </item>
+       <item row="1" column="3">
+        <widget class="QLabel" name="label_velocity_setpoint">
+         <property name="text">
+          <string>Velocity Setpoint</string>
+         </property>
         </widget>
        </item>
       </layout>
@@ -234,14 +163,6 @@
    </layout>
   </widget>
  </widget>
- <customwidgets>
-  <customwidget>
-   <class>WorldCanvas</class>
-   <extends>QWidget</extends>
-   <header>.world_canvas</header>
-   <container>1</container>
-  </customwidget>
- </customwidgets>
  <resources/>
  <connections/>
 </ui>
