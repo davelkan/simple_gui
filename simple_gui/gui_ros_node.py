@@ -1,12 +1,6 @@
 from rclpy.node import Node
-import numpy as np
 
 from more_msgs.msg import EstopStamped, RangefinderStamped, TelemetryStamped
-
-from example_interfaces.msg import Int32
-from example_interfaces.srv import AddTwoInts
-
-from PyQt5 import QtGui
 
 
 class MyGuiNode(Node):
@@ -27,16 +21,6 @@ class MyGuiNode(Node):
         self._subscriber = self.create_subscription(
             TelemetryStamped, "/telemetry", self.subscriber_callback, 10
         )
-
-        # # Define ROS 2 service servers and clients here
-        # self.__add_two_ints_client = self.create_client(AddTwoInts, "add_two_ints")
-
-        # # Define ROS 2 timers here
-        # self._timer = self.create_timer(1.0, self.timer_callback)
-
-        # # Define internal member variables
-        # self._count = 0
-        # self._robot_state = [0.0, 0.0, 0.0]  # Store the robot's state [x, y, theta]
 
         # Sanity check
         self.get_logger().info("Node set up properly.")
@@ -84,8 +68,6 @@ class MyGuiNode(Node):
         self.ui.label.setText(f"{msg.state.data}")
         checked = self.ui.radioButton_heartbeat.isChecked()
         self.ui.radioButton_heartbeat.setChecked(not checked)
-        self.get_logger().info(f"heartbeat: {checked}")
-        self.get_logger().info(f"[Subscriber] I heard: {msg}")
 
     # def timer_callback(self):
     #     """
