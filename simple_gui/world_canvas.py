@@ -25,8 +25,8 @@ class WorldCanvas(QWidget):
         
         self.ax.set_xlabel("X")
         self.ax.set_ylabel("Y")
-        self.ax.set_xlim(-10, 10)  # TODO Dynamically scale maps?
-        self.ax.set_ylim(-10, 10)  # TODO Dynamically scale maps? 
+        self.ax.set_xlim(-1000, 1000)  # TODO Dynamically scale maps?
+        self.ax.set_ylim(-1000, 1000)  # TODO Dynamically scale maps? 
         self.ax.set_aspect("equal")
 
     def plot_robot_pose(self, x : float, y : float, theta : float) -> None:
@@ -34,8 +34,8 @@ class WorldCanvas(QWidget):
         Plots the robot's pose on the map. 
         """
         self.ax.clear()
-        self.ax.set_xlim(-10, 10)
-        self.ax.set_ylim(-10, 10)
+        self.ax.set_xlim(-1000, 1000)
+        self.ax.set_ylim(-1000, 1000)
         
         self.ax.plot(x, y, scalex=2.0, scaley=2.0, marker='o', linestyle='-', label='Robot Position')
         arrow_length = 1.0

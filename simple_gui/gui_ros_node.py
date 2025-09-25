@@ -1,3 +1,4 @@
+from math import atan2, pi, sin, cos
 from rclpy.node import Node
 
 from more_msgs.msg import EstopStamped, RangefinderStamped, TelemetryStamped
@@ -21,6 +22,11 @@ class MyGuiNode(Node):
         self._subscriber = self.create_subscription(
             TelemetryStamped, "/telemetry", self.subscriber_callback, 10
         )
+
+        # Track robot position (x, y)
+        self.radius = 1000
+        self._robot_state = [self.radius, 0]
+        self._last_stamp = None
 
         # Sanity check
         self.get_logger().info("Node set up properly.")
@@ -65,34 +71,46 @@ class MyGuiNode(Node):
         self.ui.lcdNumber_velocity.display(msg.velocity)
         self.ui.lcdNumber_vel_setpoint.display(msg.velocity_setpoint)
         self.ui.lcdNumber_rangefinder_distance.display(msg.rangefinder_distance)
-        self.ui.label.setText(f"{msg.state.data}")
+        self.ui.label_state.setText(f"{msg.state.data}")
         checked = self.ui.radioButton_heartbeat.isChecked()
         self.ui.radioButton_heartbeat.setChecked(not checked)
+        self.update_robot_pose(msg)
 
-    # def timer_callback(self):
-    #     """
-    #     This timer will be used to update the information about the
-    #     robot state. We will resort to publishing random numbers for
-    #     the time being.
+    def update_robot_pose(self, msg: TelemetryStamped):
+        """
+        This timer will be used to update the information about the
+        robot state. We will resort to publishing random numbers for
+        the time being.
 
-    #     TODO    Listen to the odometry topic and update the values
-    #     accordingly.
-    #     """
-    #     self._robot_state[0] = np.random.random()
-    #     self._robot_state[1] = np.random.random()
-    #     self._robot_state[2] = np.random.random()
+        TODO    Listen to the odometry topic and update the values
+        accordingly.
+        """
+        if self._last_stamp is None:
+            self._last_stamp = msg.header.stamp
+            return
+        current_stamp = msg.header.stamp
+        dt = (current_stamp.sec - self._last_stamp.sec) + 1e-9 * \
+            (current_stamp.nanosec - self._last_stamp.nanosec)
+        arc_length = msg.velocity * dt
+        angle_radians = arc_length / self.radius
+        prior_angle_radians = atan2(self._robot_state[0], self._robot_state[1])
+        new_angle_radians = (prior_angle_radians + angle_radians)
+        self.get_logger().info(f"arc_len: {arc_length}, dt: {dt}, angle: {angle_radians}, prior_angle: {prior_angle_radians}, new_angle: {new_angle_radians}")
+        x = self.radius * sin(new_angle_radians)
+        y = self.radius * cos(new_angle_radians)
+        self.get_logger().info(f"old state: {self._robot_state}, new_state: {(x, y)}")
 
-    #     self.ui.robot_state_x.setText(f"{self._robot_state[0]:.4f}")
-    #     self.ui.robot_state_y.setText(f"{self._robot_state[1]:.4f}")
-    #     self.ui.robot_state_theta.setText(f"{self._robot_state[2]:.4f}")
 
-    #     self.ui.robot_map.plot_robot_pose(
-    #         self._robot_state[0], self._robot_state[1], self._robot_state[2]
-    #     )
+        self._robot_state[0] = x
+        self._robot_state[1] = y
+        self.ui.robot_state_x.setText(f"{self._robot_state[0]:.4f}")
+        self.ui.robot_state_y.setText(f"{self._robot_state[1]:.4f}")
 
-    #     self.get_logger().info(
-    #         f"Robot state: [x: {self._robot_state[0] :.4f}, y: {self._robot_state[1]:.4f}, theta: {self._robot_state[2]:.4f}]"
-    #     )
+        self.ui.robot_map.plot_robot_pose(
+            self._robot_state[0], self._robot_state[1], 0.0
+        )
+        self._last_stamp = current_stamp
+
 
     # def add_two_ints_client_callback(self):
     #     """
