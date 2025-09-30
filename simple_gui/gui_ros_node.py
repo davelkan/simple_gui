@@ -95,11 +95,8 @@ class MyGuiNode(Node):
         angle_radians = arc_length / self.radius
         prior_angle_radians = atan2(self._robot_state[0], self._robot_state[1])
         new_angle_radians = (prior_angle_radians + angle_radians)
-        self.get_logger().info(f"arc_len: {arc_length}, dt: {dt}, angle: {angle_radians}, prior_angle: {prior_angle_radians}, new_angle: {new_angle_radians}")
         x = self.radius * sin(new_angle_radians)
         y = self.radius * cos(new_angle_radians)
-        self.get_logger().info(f"old state: {self._robot_state}, new_state: {(x, y)}")
-
 
         self._robot_state[0] = x
         self._robot_state[1] = y
@@ -110,6 +107,7 @@ class MyGuiNode(Node):
             self._robot_state[0], self._robot_state[1], 0.0
         )
         self._last_stamp = current_stamp
+        self.get_logger().info('updating pose')
 
 
     # def add_two_ints_client_callback(self):
